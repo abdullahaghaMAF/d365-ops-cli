@@ -31,11 +31,20 @@ type AuthConfig struct {
 }
 
 // NewAuthenticator creates the right authenticator based on method name.
+// NewAuthenticator creates the right authenticator based on method name.
 func NewAuthenticator(method string, cfg AuthConfig) (Authenticator, error) {
 	switch method {
 	case "client-credentials":
 		return &ClientCredentialsAuth{Config: cfg}, nil
+	case "device-code":
+		return &DeviceCodeAuth{Config: cfg}, nil
+	case "browser":
+		return &BrowserAuth{Config: cfg}, nil
+	case "az-cli":
+		return &AzCLIAuth{Config: cfg}, nil
+	case "managed-identity":
+		return &ManagedIdentityAuth{Config: cfg}, nil
 	default:
-		return nil, fmt.Errorf("unsupported auth method: %s (supported: client-credentials)", method)
+		return nil, fmt.Errorf("unsupported auth method: %s (supported: client-credentials, device-code, browser, az-cli, managed-identity)", method)
 	}
 }

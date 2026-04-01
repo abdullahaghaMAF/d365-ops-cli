@@ -1,0 +1,3 @@
+{"action":"find","entity":"LegalEntities","query":"$filter=LegalEntityId eq 'CONT'&$top=1&$select=LegalEntityId"}
+{"action":"create","entity":"LegalEntities","body":{"LegalEntityId":"CONT","Name":"Contoso Ltd","AddressCountryRegionId":"US","CurrencyCode":"USD"}}
+{"action":"find","entity":"LegalEntities","query":"$filter=LegalEntityId eq 'CONT'&$top=1&$select=LegalEntityId,Name"}

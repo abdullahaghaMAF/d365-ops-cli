@@ -1,0 +1,27 @@
+version: 2
+
+builds:
+  - binary: d365
+    goos:
+      - windows
+      - linux
+      - darwin
+    goarch:
+      - amd64
+      - arm64
+    ldflags:
+      - -s -w -X github.com/abdullahaghaMAF/d365-ops-cli/cmd.Version={{.Version}}
+
+archives:
+  - format: tar.gz
+    name_template: "d365_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    format_overrides:
+      - goos: windows
+        format: zip
+
+changelog:
+  sort: asc
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
