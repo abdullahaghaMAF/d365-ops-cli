@@ -1,0 +1,22 @@
+{
+  "ChartOfAccounts": "CONT-COA",
+  "Description": "Contoso Chart of Accounts",
+  "MainAccountMask": "######",
+  "Structure": [
+    {
+      "SegmentName": "MainAccount",
+      "SegmentLength": 6,
+      "SegmentType": "MainAccount"
+    },
+    {
+      "SegmentName": "Department",
+      "SegmentLength": 3,
+      "SegmentType": "Dimension"
+    },
+    {
+      "SegmentName": "CostCenter",
+      "SegmentLength": 3,
+      "SegmentType": "Dimension"
+    }
+  ]
+}

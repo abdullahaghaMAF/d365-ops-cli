@@ -1,0 +1,9 @@
+{"action":"find","entity":"LegalEntities","query":"$filter=LegalEntityId eq 'CONT'&$top=1&$select=LegalEntityId"}
+{"action":"create","entity":"LegalEntities","body":{"LegalEntityId":"CONT","Name":"Contoso Ltd","AddressCountryRegionId":"US","CurrencyCode":"USD"}}
+{"action":"find","entity":"LegalEntities","query":"$filter=LegalEntityId eq 'CONT'&$top=1&$select=LegalEntityId,Name"}
+{"action":"create","entity":"MainAccounts","body":{"MainAccountId":"110110","Name":"Cash - USD","MainAccountType":"Asset","ChartOfAccounts":"CONT-COA"}}
+{"action":"create","entity":"MainAccounts","body":{"MainAccountId":"130100","Name":"Accounts Receivable","MainAccountType":"Asset","ChartOfAccounts":"CONT-COA"}}
+{"action":"create","entity":"MainAccounts","body":{"MainAccountId":"200100","Name":"Accounts Payable","MainAccountType":"Liability","ChartOfAccounts":"CONT-COA"}}
+{"action":"create","entity":"MainAccounts","body":{"MainAccountId":"310100","Name":"Retained Earnings","MainAccountType":"Equity","ChartOfAccounts":"CONT-COA"}}
+{"action":"create","entity":"MainAccounts","body":{"MainAccountId":"401100","Name":"Sales Revenue","MainAccountType":"Revenue","ChartOfAccounts":"CONT-COA"}}
+{"action":"create","entity":"MainAccounts","body":{"MainAccountId":"601100","Name":"Cost of Goods Sold","MainAccountType":"Expense","ChartOfAccounts":"CONT-COA"}}

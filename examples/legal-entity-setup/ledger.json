@@ -1,0 +1,14 @@
+{
+  "LegalEntityId": "CONT",
+  "ChartOfAccounts": "CONT-COA",
+  "AccountingCurrency": "USD",
+  "ReportingCurrency": "EUR",
+  "FiscalCalendarId": "Std",
+  "FiscalYearStartMonth": 1,
+  "FiscalYearStartDay": 1,
+  "BudgetControlEnabled": false,
+  "DefaultDimensions": {
+    "Department": "",
+    "CostCenter": ""
+  }
+}

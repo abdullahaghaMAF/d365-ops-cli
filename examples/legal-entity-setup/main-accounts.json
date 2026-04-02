@@ -1,0 +1,20 @@
+[
+  {"MainAccountId": "110110", "Name": "Cash - USD", "MainAccountType": "Asset"},
+  {"MainAccountId": "110120", "Name": "Cash - EUR", "MainAccountType": "Asset"},
+  {"MainAccountId": "130100", "Name": "Accounts Receivable", "MainAccountType": "Asset"},
+  {"MainAccountId": "140100", "Name": "Prepaid Expenses", "MainAccountType": "Asset"},
+  {"MainAccountId": "150100", "Name": "Inventory", "MainAccountType": "Asset"},
+  {"MainAccountId": "170100", "Name": "Fixed Assets", "MainAccountType": "Asset"},
+  {"MainAccountId": "200100", "Name": "Accounts Payable", "MainAccountType": "Liability"},
+  {"MainAccountId": "210100", "Name": "Accrued Liabilities", "MainAccountType": "Liability"},
+  {"MainAccountId": "220100", "Name": "Notes Payable", "MainAccountType": "Liability"},
+  {"MainAccountId": "310100", "Name": "Retained Earnings", "MainAccountType": "Equity"},
+  {"MainAccountId": "320100", "Name": "Common Stock", "MainAccountType": "Equity"},
+  {"MainAccountId": "401100", "Name": "Sales Revenue", "MainAccountType": "Revenue"},
+  {"MainAccountId": "401200", "Name": "Service Revenue", "MainAccountType": "Revenue"},
+  {"MainAccountId": "601100", "Name": "Cost of Goods Sold", "MainAccountType": "Expense"},
+  {"MainAccountId": "602100", "Name": "Salaries Expense", "MainAccountType": "Expense"},
+  {"MainAccountId": "603100", "Name": "Rent Expense", "MainAccountType": "Expense"},
+  {"MainAccountId": "604100", "Name": "Utilities Expense", "MainAccountType": "Expense"},
+  {"MainAccountId": "605100", "Name": "Depreciation Expense", "MainAccountType": "Expense"}
+]

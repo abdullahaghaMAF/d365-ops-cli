@@ -1,0 +1,14 @@
+{
+  "LegalEntityId": "CONT",
+  "Name": "Contoso Ltd",
+  "CompanyName": "Contoso Ltd",
+  "AddressCountryRegionId": "US",
+  "AddressZipCode": "98052",
+  "AddressCity": "Redmond",
+  "AddressState": "WA",
+  "AddressStreet": "One Microsoft Way",
+  "CurrencyCode": "USD",
+  "FiscalCalendarId": "Std",
+  "PartyType": "Organization",
+  "LanguageId": "en-us"
+}
