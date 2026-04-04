@@ -1,0 +1,51 @@
+[1mdiff --git a/internal/client/http.go b/internal/client/http.go[m
+[1mindex a25a2ba..03eae2d 100644[m
+[1m--- a/internal/client/http.go[m
+[1m+++ b/internal/client/http.go[m
+[36m@@ -66,7 +66,7 @@[m [mfunc NewFromConfig() (*Client, error) {[m
+ 		Token:   cfg.Session.AccessToken,[m
+ 		Company: company,[m
+ 		HTTPClient: &http.Client{[m
+[31m-			Timeout: 30 * time.Second,[m
+[32m+[m			[32mTimeout: 120 * time.Second,[m
+ 		},[m
+ 	}, nil[m
+ }[m
+[36m@@ -101,20 +101,34 @@[m [mfunc (c *Client) DoRequest(method, path string, body io.Reader) ([]byte, int, er[m
+ }[m
+ [m
+ func (c *Client) doRequestOnce(method, path string, body io.Reader) ([]byte, int, error) {[m
+[31m-	url := c.BaseURL + path[m
+[32m+[m	[32m// Split path and query to avoid Go's URL parser mangling OData query strings[m
+[32m+[m	[32m// (e.g., encoding single quotes in $filter values)[m
+[32m+[m	[32mbasePath := path[m
+[32m+[m	[32mrawQuery := ""[m
+[32m+[m	[32mif idx := strings.Index(path, "?"); idx != -1 {[m
+[32m+[m		[32mbasePath = path[:idx][m
+[32m+[m		[32mrawQuery = path[idx+1:][m
+[32m+[m	[32m}[m
+[32m+[m
+[32m+[m	[32mfullURL := c.BaseURL + basePath[m
+ [m
+[31m-	req, err := http.NewRequest(method, url, body)[m
+[32m+[m	[32mreq, err := http.NewRequest(method, fullURL, body)[m
+ 	if err != nil {[m
+ 		return nil, 0, fmt.Errorf("cannot create request: %w", err)[m
+ 	}[m
+ [m
+[32m+[m	[32m// Set the raw query directly to preserve OData syntax (single quotes, spaces, etc.)[m
+[32m+[m	[32m// URL-encode spaces but preserve single quotes and $ signs for OData compatibility[m
+[32m+[m	[32mrawQuery = strings.ReplaceAll(rawQuery, " ", "%20")[m
+[32m+[m	[32mreq.URL.RawQuery = rawQuery[m
+[32m+[m
+ 	req.Header.Set("Authorization", "Bearer "+c.Token)[m
+ 	req.Header.Set("Content-Type", "application/json")[m
+ 	req.Header.Set("Accept", "application/json")[m
+ [m
+ 	if c.Company != "" {[m
+ 		if !strings.Contains(path, "cross-company") {[m
+[31m-			if strings.Contains(path, "?") {[m
+[32m+[m			[32mif req.URL.RawQuery != "" {[m
+ 				req.URL.RawQuery += "&cross-company=true"[m
+ 			} else {[m
+ 				req.URL.RawQuery = "cross-company=true"[m
