@@ -7,3 +7,7 @@
 *.out
 dist/
 .d365/
+diff.txt
+*.log
+*.txt
+!README.txt
